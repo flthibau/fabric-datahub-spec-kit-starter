@@ -1,5 +1,8 @@
 # 00 — Constitution (Platform Guardrails)
 
+> This document defines the non-negotiable principles and standards for the Fabric DataHub platform.
+> Any deviation requires explicit approval from platform owners.
+
 ## Core Principles
 
 1. **Data as a Product**: Every stream/table exposed to consumers must be encapsulated as a *Data Product* with Owner, SLA, contract, and documentation.
@@ -11,6 +14,10 @@
 4. **Universal Data Products**: Each product is available **as stream** (RTI) and **as table** (OneLake) when applicable.
 
 5. **Domain Ownership**: End-to-end responsibility by domain, including quality and support.
+
+6. **Automation First**: Manual processes are bugs. Provisioning, validation, and governance must be automated.
+
+7. **Observability by Default**: Every Data Product exposes metrics, logs, and traces for monitoring.
 
 ---
 
@@ -58,3 +65,39 @@
 - Every Data Product **must** declare its sources (`lineage.upstream[]`)
 - Lineage is automatically captured during RTI → OneLake provisioning
 - Format: Fabric URIs (`fabric://rti/...`) or upstream Data Product identifiers
+
+---
+
+## Technology Stack
+
+| Layer | Technology | Rationale |
+|-------|------------|-----------|
+| **Platform** | Microsoft Fabric | Enterprise analytics platform |
+| **Real-time** | Fabric RTI (Eventstream, KQL DB) | Native streaming capabilities |
+| **Storage** | OneLake (Delta tables) | Unified data lake |
+| **Workload** | Fabric Extensibility Toolkit | Native Fabric integration |
+| **Frontend** | React + TypeScript | FET standard stack |
+| **Auth** | Microsoft Entra ID | Enterprise identity |
+| **Schemas** | JSON Schema | Industry standard, tooling support |
+
+---
+
+## Non-Functional Requirements
+
+| Requirement | Target | Measurement |
+|-------------|--------|-------------|
+| Availability | 99.9% | Uptime per month |
+| Latency (stream) | < 5s P95 | Ingestion to query |
+| Latency (table) | < 1h | Stream to table sync |
+| Scalability | 10K Data Products | Per tenant |
+| Recovery | RPO < 1h, RTO < 4h | Disaster recovery |
+
+---
+
+## Decision Log
+
+| Date | Decision | Rationale | Owner |
+|------|----------|-----------|-------|
+| 2026-01-30 | Use FET over WDK | Modern toolkit, AI-enabled, simpler | @flthibau |
+| 2026-01-30 | JSON Schema over Avro | Better tooling, Fabric native | @flthibau |
+| 2026-01-30 | Spec Kit for SDD | Structured development, AI-assisted | @flthibau |
