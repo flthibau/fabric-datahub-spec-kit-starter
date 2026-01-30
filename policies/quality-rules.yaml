@@ -1,0 +1,22 @@
+
+required_fields:
+  - order_id
+  - customer_id
+  - order_ts
+  - currency
+  - amount
+  - items
+hard_rules:
+  currency_regex: "^[A-Z]{3}$"
+  amount_min: 0
+  item_qty_min: 1
+  item_price_min: 0
+soft_rules:
+  max_event_delay_seconds: 86400
+  amount_percentile_bounds:
+    p1: 1
+    p99: 5000
+kpis:
+  reject_rate_max: 0.005
+  freshness_p95_seconds: 5
+  completeness_min: 0.995
